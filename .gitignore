@@ -1,0 +1,10 @@
+/vendor/
+composer.lock
+.phpunit.cache/
+coverage-report/
+.idea/
+.vscode/
+*.log
+.env
+.env.local
+.env.*.local

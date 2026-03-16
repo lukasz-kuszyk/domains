@@ -1,0 +1,9 @@
+vendor/
+.git/
+.idea/
+.vscode/
+*.md
+.phpunit.cache/
+coverage-report/
+.env
+.env.*

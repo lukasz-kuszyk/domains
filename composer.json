@@ -1,0 +1,27 @@
+{
+    "name": "nauta/domain",
+    "description": "Domain value objects and VAT calculations: amounts, gross/net, rates, and taxable quotas",
+    "type": "project",
+    "require": {
+        "php": "^8.5",
+        "brick/math": "^0.16.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nauta\\Domain\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nauta\\Domain\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

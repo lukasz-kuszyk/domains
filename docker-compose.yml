@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php-app
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true
+
+  phpunit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php-phpunit
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["php", "vendor/bin/phpunit"]
+    profiles:
+      - test
