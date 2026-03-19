@@ -40,25 +40,25 @@ final readonly class GrossVatQuota implements IsTaxableQuota
     #[Override]
     public function gross(): IsGross
     {
-        return $this->gross;
+        return $this->gross->gross();
     }
 
     #[Override]
     public function net(): IsNet
     {
-        return $this->net;
+        return $this->net->net();
     }
 
     #[Override]
     public function vatRate(): IsVatRate
     {
-        return $this->vatRate;
+        return $this->vatRate->vatRate();
     }
 
     #[Override]
     public function vatValue(): IsVatValue
     {
-        return $this->vatValue;
+        return $this->vatValue->vatValue();
     }
 
     #[Override]

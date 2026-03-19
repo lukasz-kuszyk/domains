@@ -72,7 +72,7 @@ final readonly class VatValue implements IsVatValue
     #[Override]
     public function scaled(): IsScaled
     {
-        return $this->amount;
+        return $this->amount->scaled();
     }
 
     #[Override]

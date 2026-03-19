@@ -57,7 +57,7 @@ final readonly class Gross implements IsGross
     #[Override]
     public function scaled(): IsScaled
     {
-        return $this->amount;
+        return $this->amount->scaled();
     }
 
     #[Override]

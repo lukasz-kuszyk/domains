@@ -4,7 +4,8 @@
     "type": "project",
     "require": {
         "php": "^8.5",
-        "brick/math": "^0.16.2"
+        "brick/math": "^0.16.2",
+        "brick/money": "^0.12.2"
     },
     "require-dev": {
         "infection/infection": "^0.32.6",

@@ -81,7 +81,7 @@ final readonly class VatRate implements IsVatRate
     #[Override]
     public function scaled(): IsScaled
     {
-        return $this->amount;
+        return $this->amount->scaled();
     }
 
     #[Override]
