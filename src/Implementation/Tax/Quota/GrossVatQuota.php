@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace Nauta\Domain\Implementation\Tax\Quota;
 
 use Nauta\Domain\Contracts\Logic\IsSelfEquatable;
-use Nauta\Domain\Contracts\Tax\Base\IsGross;
-use Nauta\Domain\Contracts\Tax\Base\IsNet;
-use Nauta\Domain\Contracts\Tax\Base\IsVatRate;
-use Nauta\Domain\Contracts\Tax\Base\IsVatValue;
+use Nauta\Domain\Contracts\Tax\Common\IsGross;
+use Nauta\Domain\Contracts\Tax\Common\IsNet;
+use Nauta\Domain\Contracts\Tax\Common\IsVatRate;
+use Nauta\Domain\Contracts\Tax\Common\IsVatValue;
 use Nauta\Domain\Contracts\Tax\Quota\IsTaxableQuota;
-use Nauta\Domain\Implementation\Tax\Base\Gross;
-use Nauta\Domain\Implementation\Tax\Base\Net;
-use Nauta\Domain\Implementation\Tax\Base\VatRate;
-use Nauta\Domain\Implementation\Tax\Base\VatValue;
+use Nauta\Domain\Implementation\Tax\Common\Net;
+use Nauta\Domain\Implementation\Tax\Common\VatValue;
+use Override;
 
 final readonly class GrossVatQuota implements IsTaxableQuota
 {
@@ -31,39 +30,44 @@ final readonly class GrossVatQuota implements IsTaxableQuota
         $net = Net::fromGrossAndVat($gross, $vatValue);
 
         return new self(
-            gross: new Gross($gross),
+            gross: $gross->gross(),
             net: $net,
-            vatRate: new VatRate($vatRate),
+            vatRate: $vatRate->vatRate(),
             vatValue: $vatValue,
         );
     }
 
-    public function getGross(): IsGross
+    #[Override]
+    public function gross(): IsGross
     {
         return $this->gross;
     }
 
-    public function getNet(): IsNet
+    #[Override]
+    public function net(): IsNet
     {
         return $this->net;
     }
 
-    public function getVatRate(): IsVatRate
+    #[Override]
+    public function vatRate(): IsVatRate
     {
         return $this->vatRate;
     }
 
-    public function getVatValue(): IsVatValue
+    #[Override]
+    public function vatValue(): IsVatValue
     {
         return $this->vatValue;
     }
 
-    public function isEqualTo(IsSelfEquatable $other): bool
+    #[Override]
+    public function equals(IsSelfEquatable $other): bool
     {
         return $other instanceof self
-            && $other->gross->isEqualTo($this->gross)
-            && $other->net->isEqualTo($this->net)
-            && $other->vatRate->isEqualTo($this->vatRate)
-            && $other->vatValue->isEqualTo($this->vatValue);
+            && $other->gross->equals($this->gross)
+            && $other->net->equals($this->net)
+            && $other->vatRate->equals($this->vatRate)
+            && $other->vatValue->equals($this->vatValue);
     }
 }

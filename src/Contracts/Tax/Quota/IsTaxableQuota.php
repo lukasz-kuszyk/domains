@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Nauta\Domain\Contracts\Tax\Quota;
 
 use Nauta\Domain\Contracts\Logic\IsSelfEquatable;
-use Nauta\Domain\Contracts\Tax\Base\IsGross;
-use Nauta\Domain\Contracts\Tax\Base\IsNet;
-use Nauta\Domain\Contracts\Tax\Base\IsVatRate;
-use Nauta\Domain\Contracts\Tax\Base\IsVatValue;
+use Nauta\Domain\Contracts\Tax\Common\IsGross;
+use Nauta\Domain\Contracts\Tax\Common\IsNet;
+use Nauta\Domain\Contracts\Tax\Common\IsVatRate;
+use Nauta\Domain\Contracts\Tax\Common\IsVatValue;
 
 interface IsTaxableQuota extends IsSelfEquatable
 {
-    public function getGross(): IsGross;
+    public function gross(): IsGross;
 
-    public function getNet(): IsNet;
+    public function net(): IsNet;
 
-    public function getVatRate(): IsVatRate;
+    public function vatRate(): IsVatRate;
 
-    public function getVatValue(): IsVatValue;
+    public function vatValue(): IsVatValue;
 }
