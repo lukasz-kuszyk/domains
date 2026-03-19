@@ -22,3 +22,17 @@ services:
     command: ["php", "vendor/bin/phpunit"]
     profiles:
       - test
+
+  infection:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: php-infection
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      XDEBUG_MODE: coverage
+    command: ["php", "vendor/bin/infection"]
+    profiles:
+      - test

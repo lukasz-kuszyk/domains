@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nauta\Domain\Tests\Unit\Implementation\Tax\Base;
 
+use InvalidArgumentException;
 use Nauta\Domain\Implementation\Tax\Base\TaxAmount;
 use Nauta\Domain\Implementation\Tax\Common\Gross;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -63,5 +64,11 @@ final class TaxAmountTest extends TestCase
     {
         $amount = TaxAmount::create(42, self::SCALE);
         $this->assertSame('42.00', $amount->toAmountAsNumericString());
+    }
+
+    public function testThrowsWhenAmountExceedsScale(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        TaxAmount::create(100.123, self::SCALE);
     }
 }

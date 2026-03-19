@@ -7,6 +7,7 @@
         "brick/math": "^0.16.2"
     },
     "require-dev": {
+        "infection/infection": "^0.32.6",
         "phpunit/phpunit": "^10"
     },
     "autoload": {
@@ -21,7 +22,10 @@
     },
     "config": {
         "optimize-autoloader": true,
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "infection/extension-installer": true
+        }
     },
     "minimum-stability": "stable"
 }
